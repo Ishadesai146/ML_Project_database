@@ -1,0 +1,85 @@
+.select-group-wrapper {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.medical-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: var(--text-main);
+    opacity: 0.9;
+}
+
+.select-options-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 0.2rem;
+}
+
+.select-option {
+    flex: 1;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.select-option:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 15px rgba(214, 118, 118, 0.1);
+}
+
+.select-option.selected {
+    background: var(--primary-light);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(214, 118, 118, 0.15);
+}
+
+.option-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    background: var(--input-bg);
+}
+
+.select-option.selected .option-radio {
+    border-color: var(--primary-color);
+}
+
+.option-radio-inner {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    animation: scaleIn 0.2s ease forwards;
+}
+
+.option-label {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}

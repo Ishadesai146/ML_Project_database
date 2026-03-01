@@ -1,0 +1,81 @@
+.medical-input-wrapper {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.medical-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: var(--text-main);
+    opacity: 0.9;
+}
+
+.medical-input-container {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.medical-input-container:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.medical-input-container.has-error {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 0 4px rgba(224, 122, 95, 0.2);
+}
+
+.input-icon {
+    padding: 0 12px;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.medical-input-container:focus-within .input-icon {
+    color: var(--primary-color);
+}
+
+.medical-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0.9rem 0.9rem 0.9rem 0;
+    color: var(--text-main);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    width: 100%;
+}
+
+.medical-input::placeholder {
+    color: var(--text-light);
+    opacity: 0.6;
+}
+
+/* Remove default padding if no icon */
+.medical-input-container>input:first-child {
+    padding-left: 0.9rem;
+}
+
+.input-unit {
+    padding-right: 0.9rem;
+    color: var(--text-light);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    animation: fadeIn 0.3s ease forwards;
+}

@@ -1,0 +1,193 @@
+:root {
+  --primary-color: #D67676;
+  /* Soft Coral / Muted Rose */
+  --primary-light: #FBEAEA;
+  --secondary-color: #8D817A;
+  --success-color: #84A98C;
+  --danger-color: #E07A5F;
+  --bg-color: #FFF9F5;
+  /* Warm Cream */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  /* Glassmorphism base */
+  --text-main: #4A4441;
+  --text-light: #8D817A;
+  --border-color: #E8E1DC;
+  --radius: 20px;
+  --shadow: 0 10px 30px rgba(74, 68, 65, 0.05);
+  --input-bg: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.6);
+
+  /* Mapping our React app variables to this new theme */
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --surface-primary: var(--card-bg);
+  --text-primary: var(--text-main);
+  --text-secondary: var(--text-light);
+  --accent-color: var(--primary-color);
+  --error-color: var(--danger-color);
+}
+
+[data-theme="dark"] {
+  --bg-color: #1A1817;
+  /* Warm Charcoal */
+  --card-bg: rgba(45, 42, 40, 0.9);
+  --text-main: #E8E1DC;
+  --text-light: #A89F99;
+  --border-color: #3D3835;
+  --primary-light: #2D2422;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --input-bg: #211F1E;
+  --header-bg: rgba(26, 24, 23, 0.7);
+
+  /* Mapping */
+  --surface-primary: var(--card-bg);
+  --text-primary: var(--text-main);
+  --text-secondary: var(--text-light);
+  --accent-color: var(--primary-color);
+  --error-color: var(--danger-color);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(214, 118, 118, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(132, 169, 140, 0.05) 0px, transparent 50%);
+  color: var(--text-main);
+  line-height: 1.6;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.glass-button {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 1.1rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(214, 118, 118, 0.2);
+}
+
+.glass-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(214, 118, 118, 0.3);
+  filter: brightness(1.1);
+}
+
+.glass-button:disabled {
+  background: rgba(141, 129, 122, 0.5);
+  color: white;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+.glass-button-outline {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 0.6rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.glass-button-outline:hover {
+  background: var(--border-color);
+}
+
+/* Typography Utilities */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -1px;
+}
+
+h2 {
+  color: var(--text-main);
+  font-size: 1.4rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 4px;
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Overriding input bg from old variables */
+.medical-input-container {
+  background: var(--input-bg);
+}
+
+.select-option {
+  background: var(--input-bg);
+}
